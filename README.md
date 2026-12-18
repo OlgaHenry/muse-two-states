@@ -7,7 +7,7 @@ using only the four EEG sensors of a Muse headband. Nothing on the screen moves.
 - **BLUE:** recalling a pleasant memory in detail
 
 On my own data the pair separated at 86% offline on single 8 s trials (38 trials, the features used here); in the live game I got
-21 of 24 on one day and 9 of 9 a few days later with no new calibration (the color video).
+21 of 24 on one day and, a few days later with no new calibration, 9 of 10 attempts (one attempt timed out with no answer; the color video).
 
 **Watch it work:** [video on Instagram](https://www.instagram.com/reel/DenbYmogGd5/)
 
