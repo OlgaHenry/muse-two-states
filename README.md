@@ -175,7 +175,7 @@ python -m pytest -q
 The tests need no headband and no recordings: every signal is made up (1/f noise with a planted
 10 Hz rhythm, mains hum, eye movements, a sensor off the skin), and they run in a temporary
 directory, so your own trials are never touched. GitHub Actions runs them on every push and pull
-request, on Linux and macOS. They check that:
+request (on Linux; they also pass on macOS, where the program itself was written). They check that:
 
 - **features:** every channel gives theta, alpha, 1/f slope and 1/f level; alpha follows a 10 Hz
   rhythm while the slope does not, and the slope follows the tilt of the background;
