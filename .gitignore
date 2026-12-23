@@ -6,3 +6,4 @@ __pycache__/
 !olga_model.json
 two_states_last_error.txt
 summary_*.txt
+.pytest_cache/

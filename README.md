@@ -1,5 +1,7 @@
 # Two mental states with a Muse
 
+[![tests](https://github.com/OlgaHenry/muse-two-states/actions/workflows/tests.yml/badge.svg)](https://github.com/OlgaHenry/muse-two-states/actions/workflows/tests.yml)
+
 A small brain-computer interface by Olga Henry: two mental states turn a cross red or blue,
 using only the four EEG sensors of a Muse headband. Nothing on the screen moves.
 
@@ -162,6 +164,32 @@ should work, but the contact check was tuned on the Athena.
 - Feedback starts once a full 3 s window of the trial is available (the model was trained on 3 s
   windows), so the first 4 s of each trial show no color.
 - The eye regression is used only when both forehead sensors are in contact.
+
+## Tests
+
+```
+pip install pytest
+python -m pytest -q
+```
+
+The tests need no headband and no recordings: every signal is made up (1/f noise with a planted
+10 Hz rhythm, mains hum, eye movements, a sensor off the skin), and they run in a temporary
+directory, so your own trials are never touched. GitHub Actions runs them on every push and pull
+request, on Linux and macOS. They check that:
+
+- **features:** every channel gives theta, alpha, 1/f slope and 1/f level; alpha follows a 10 Hz
+  rhythm while the slope does not, and the slope follows the tilt of the background;
+- **cleaning:** the constant offset and the mains hum are removed and the rhythm is kept; eye
+  movements planted on the forehead are regressed out of the ear channels;
+- **sensor contact:** a saturated or alternating channel is flagged and left out of training, and
+  the eye regression is switched off when a forehead sensor has no contact;
+- **the model:** two planted states are learned across two "days" whose signal levels differ more
+  than the states do, and new trials are answered correctly; with shuffled labels the held-out
+  accuracy stays at chance;
+- **saving and loading:** the trial bank and the trained model come back unchanged, trials marked
+  with X never train the model, and a bank recorded with another headband model is refused;
+- **the shared model:** `olga_model.json` matches the feature layout and is scaled to the new
+  person's own signal during the warm-up, then frozen.
 
 ## Files it writes
 
